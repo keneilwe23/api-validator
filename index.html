@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>API Validator</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>API Validator</h1>
+      <p>Enter your email and endpoint URL to run the validation test.</p>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>API Endpoint URL</label>
+        <input type="url" id="url" placeholder="https://your-endpoint.com" />
+      </div>
+
+      <button id="submitBtn" onclick="runTest()">
+        <div class="btn-inner">
+          <div class="spinner"></div>
+          <span class="btn-text">Run Validation</span>
+        </div>
+      </button>
+
+      <div class="response" id="response">
+        <div class="response-header">
+          <span class="response-label">Response</span>
+          <span class="status-badge" id="statusBadge"></span>
+        </div>
+        <div class="response-body" id="responseBody"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
