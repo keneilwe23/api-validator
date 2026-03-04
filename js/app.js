@@ -18,24 +18,14 @@ async function runTest() {
   const testUrl = `https://yhxzjyykdsfkdrmdxgho.supabase.co/functions/v1/application-task?url=${encodeURIComponent(url)}&email=${encodeURIComponent(email)}`;
 
   try {
-    const res = await fetch(testUrl);
-    const text = await res.text();
-
-    let formatted;
-    try {
-      const json = JSON.parse(text);
-      formatted = JSON.stringify(json, null, 2);
-    } catch {
-      formatted = text;
-    }
-
-    statusBadge.textContent = res.ok ? '✓ SUCCESS' : '✗ ERROR';
-    statusBadge.className = `status-badge ${res.ok ? 'success' : 'error'}`;
-    responseBody.textContent = formatted;
+    window.open(testUrl, '_blank');
+    statusBadge.textContent = '✓ OPENED';
+    statusBadge.className = 'status-badge success';
+    responseBody.textContent = 'Validation opened in a new tab. Check the result there.';
   } catch (err) {
     statusBadge.textContent = '✗ FAILED';
     statusBadge.className = 'status-badge error';
-    responseBody.textContent = `Network error: ${err.message}`;
+    responseBody.textContent = `Error: ${err.message}`;
   }
 
   responseBox.classList.add('show');
